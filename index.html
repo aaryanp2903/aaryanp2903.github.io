@@ -1,600 +1,266 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Aryan Patil — LLM & AI/ML Engineer</title>
-  <link rel="stylesheet" href="css/style.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-</head>
-<body>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aryan Patil | LLM and AI/ML Engineer</title>
+  <meta name="description" content="Aryan Patil fine-tunes LLMs, builds RAG pipelines and ships real-time computer vision, all on a laptop GPU. Open to LLM and AI/ML engineer roles in Navi Mumbai and Pune." />
+  <meta name="theme-color" content="#E6E9EC" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aryan Patil | LLM and AI/ML Engineer" />
+  <meta property="og:description" content="Fine-tuned LLMs, multi-agent RAG and real-time computer vision, built on an RTX 3050 laptop." />
+  <meta property="og:url" content="https://aaryanp2903.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F3CFF'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='34' fill='white'%3EA%3C/text%3E%3C/svg%3E" />
 
-  <!-- ─── NAVBAR ─── -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-logo">
-      <span class="logo-ap">Aryan</span>
-      <span class="logo-dot accent">.</span>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="is-loading">
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__label">Loading weights</span>
+      <span class="loader__count" id="loaderCount">0</span>
     </div>
-    <ul class="nav-links" id="navLinks">
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo">Aryan Patil</a>
+    <nav aria-label="Main">
+      <ul class="nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__right">
+      <span class="status"><span class="status__dot"></span>Open to roles</span>
+      <a class="nav__cv" href="AryanPatil_Resume.pdf" download data-magnetic>Résumé</a>
+      <button class="nav__toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <ul>
       <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#stack">Stack</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <div class="nav-actions">
-      <span class="nav-avail"><span class="avail-dot"></span>Available</span>
-      <a href="#contact" class="btn-accent">Hire Me</a>
-    </div>
-    <button class="hamburger" id="hamburger" type="button">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <!-- ─── HERO ─── -->
-  <section class="hero" id="about">
-    <div class="hero-left">
-      <div class="hero-tag">
-        <span class="tag-dot accent-bg"></span>
-        LLM &amp; AI/ML Engineer · Pen, Raigad, Maharashtra.
-      </div>
-      <h1 class="hero-title">
-        Building<br/>
-        <em class="serif-italic accent">intelligent</em><br/>
-        systems.
-      </h1>
-      <p class="hero-body">
-        I fine-tune large language models, build RAG pipelines,
-        and ship real-time computer vision systems —
-        all on constrained consumer hardware.
-        <strong>5 deployed projects. Diploma AI &amp; ML, MSBTE 2026 — 77.59%.</strong>
-      </p>
-      <div class="hero-ctas">
-        <a href="#projects" class="btn-accent btn-lg">View Projects</a>
-        <a href="#contact" class="btn-outline btn-lg">Get In Touch</a>
-      </div>
-      <div class="hero-facts">
-        <div class="hfact">
-          <span class="hfact-n accent">5+</span>
-          <span class="hfact-l">Projects</span>
-        </div>
-        <div class="hfact-sep"></div>
-        <div class="hfact">
-          <span class="hfact-n accent">3B</span>
-          <span class="hfact-l">Params Tuned</span>
-        </div>
-        <div class="hfact-sep"></div>
-        <div class="hfact">
-          <span class="hfact-n accent">4GB</span>
-          <span class="hfact-l">VRAM Budget</span>
-        </div>
-        <div class="hfact-sep"></div>
-        <div class="hfact">
-          <span class="hfact-n accent">&lt;100ms</span>
-          <span class="hfact-l">CV Inference</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-right">
-      <!-- Abstract AI Geometric Shape -->
-      <div class="geo-wrap">
-        <svg class="geo-svg" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Outer ring -->
-          <circle cx="240" cy="240" r="220" stroke="#0066FF" stroke-width="1" stroke-dasharray="8 6" opacity="0.3"/>
-          <!-- Mid ring -->
-          <circle cx="240" cy="240" r="160" stroke="#0066FF" stroke-width="1" opacity="0.15"/>
-          <!-- Inner ring -->
-          <circle cx="240" cy="240" r="100" stroke="#000" stroke-width="1.5" opacity="0.1"/>
-          <!-- Hexagon -->
-          <polygon points="240,80 370,160 370,320 240,400 110,320 110,160" stroke="#0066FF" stroke-width="2" fill="none" opacity="0.6"/>
-          <!-- Inner hex -->
-          <polygon points="240,130 325,180 325,280 240,330 155,280 155,180" stroke="#000" stroke-width="1" fill="none" opacity="0.12"/>
-          <!-- Cross lines -->
-          <line x1="240" y1="40" x2="240" y2="440" stroke="#0066FF" stroke-width="1" opacity="0.1"/>
-          <line x1="40" y1="240" x2="440" y2="240" stroke="#0066FF" stroke-width="1" opacity="0.1"/>
-          <line x1="90" y1="90" x2="390" y2="390" stroke="#0066FF" stroke-width="1" opacity="0.07"/>
-          <line x1="390" y1="90" x2="90" y2="390" stroke="#0066FF" stroke-width="1" opacity="0.07"/>
-          <!-- Center node -->
-          <circle cx="240" cy="240" r="40" fill="#0066FF" opacity="0.08"/>
-          <circle cx="240" cy="240" r="20" fill="#0066FF" opacity="0.15"/>
-          <circle cx="240" cy="240" r="8" fill="#0066FF"/>
-          <!-- Orbit nodes -->
-          <circle cx="240" cy="80" r="5" fill="#0066FF"/>
-          <circle cx="370" cy="160" r="5" fill="#0066FF" opacity="0.7"/>
-          <circle cx="370" cy="320" r="5" fill="#0066FF" opacity="0.5"/>
-          <circle cx="240" cy="400" r="5" fill="#0066FF" opacity="0.7"/>
-          <circle cx="110" cy="320" r="5" fill="#0066FF" opacity="0.5"/>
-          <circle cx="110" cy="160" r="5" fill="#0066FF" opacity="0.7"/>
-          <!-- Connection lines from center to nodes -->
-          <line x1="240" y1="240" x2="240" y2="80" stroke="#0066FF" stroke-width="1" opacity="0.2"/>
-          <line x1="240" y1="240" x2="370" y2="160" stroke="#0066FF" stroke-width="1" opacity="0.2"/>
-          <line x1="240" y1="240" x2="370" y2="320" stroke="#0066FF" stroke-width="1" opacity="0.2"/>
-          <line x1="240" y1="240" x2="240" y2="400" stroke="#0066FF" stroke-width="1" opacity="0.2"/>
-          <line x1="240" y1="240" x2="110" y2="320" stroke="#0066FF" stroke-width="1" opacity="0.2"/>
-          <line x1="240" y1="240" x2="110" y2="160" stroke="#0066FF" stroke-width="1" opacity="0.2"/>
-          <!-- Floating labels -->
-          <text x="252" y="72" font-family="Inter" font-size="9" fill="#0066FF" opacity="0.8">LLM</text>
-          <text x="378" y="155" font-family="Inter" font-size="9" fill="#0066FF" opacity="0.8">RAG</text>
-          <text x="375" y="328" font-family="Inter" font-size="9" fill="#0066FF" opacity="0.8">CV</text>
-          <text x="220" y="420" font-family="Inter" font-size="9" fill="#0066FF" opacity="0.8">NLP</text>
-          <text x="80" y="328" font-family="Inter" font-size="9" fill="#0066FF" opacity="0.8">ML</text>
-          <text x="76" y="155" font-family="Inter" font-size="9" fill="#0066FF" opacity="0.8">DL</text>
-          <!-- Rotating element indicator -->
-          <circle cx="240" cy="240" r="130" stroke="#0066FF" stroke-width="1" stroke-dasharray="4 20" opacity="0.25" class="geo-spin"/>
-        </svg>
-        <div class="geo-label">AI / ML</div>
-        <div class="geo-sublabel">Neural Architecture</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── MARQUEE ─── -->
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      <span>LLM Fine-tuning</span><span class="msep accent">✦</span>
-      <span>RAG Pipelines</span><span class="msep accent">✦</span>
-      <span>Computer Vision</span><span class="msep accent">✦</span>
-      <span>QLoRA · PEFT</span><span class="msep accent">✦</span>
-      <span>LangChain</span><span class="msep accent">✦</span>
-      <span>ChromaDB</span><span class="msep accent">✦</span>
-      <span>MediaPipe</span><span class="msep accent">✦</span>
-      <span>Flask · Gradio</span><span class="msep accent">✦</span>
-      <span>LLM Fine-tuning</span><span class="msep accent">✦</span>
-      <span>RAG Pipelines</span><span class="msep accent">✦</span>
-      <span>Computer Vision</span><span class="msep accent">✦</span>
-      <span>QLoRA · PEFT</span><span class="msep accent">✦</span>
-      <span>LangChain</span><span class="msep accent">✦</span>
-      <span>ChromaDB</span><span class="msep accent">✦</span>
-      <span>MediaPipe</span><span class="msep accent">✦</span>
-      <span>Flask · Gradio</span><span class="msep accent">✦</span>
-    </div>
+    <p class="menu__foot">aryanpatil2903@gmail.com</p>
   </div>
 
-  <!-- ─── ABOUT / WHY ME ─── -->
-  <section class="section" id="why">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-index accent">01</span>
-        <h2 class="section-title">
-          Why<br/><em class="serif-italic">choose</em> me
-        </h2>
-        <p class="section-desc">I build end-to-end AI systems on constrained hardware. No cloud dependency. No excuses.</p>
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
+      <div class="hero__main">
+        <p class="hero__intro">Aryan Patil is an LLM and AI/ML engineer from Pen, Maharashtra, open to roles in Navi Mumbai and Pune.</p>
+        <h1 class="hero__title" id="heroTitle">I fine-tune language models on a laptop GPU.</h1>
+      </div>
+      <div class="hero__foot">
+        <p class="hero__meta" id="heroMeta" aria-live="polite">&nbsp;</p>
+        <div class="vram" id="vram">
+          <div class="vram__text"><span>MedLLM peak VRAM</span><span><b>under 4 GB</b> of 6 GB</span></div>
+          <div class="vram__track"><span class="vram__fill"></span></div>
+        </div>
+        <a href="#work" class="hero__cta" data-magnetic>See the work</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="story" id="about">
+      <h2 class="sr-only">About</h2>
+      <p class="story__text" id="storyText">I started writing code on a phone, without a laptop. Now I fine-tune LLaMA, train CNNs and ship RAG apps on an Acer Nitro V with an RTX 3050. Every project below fits inside that budget: the data prep, the training, the deployment and the interface people actually use.</p>
+      <ul class="story__facts">
+        <li><strong>LLaMA 3.2 3B</strong>fine-tuned with QLoRA and PEFT in 4-bit</li>
+        <li><strong>Under 100 ms</strong>per frame for live sign-language translation</li>
+        <li><strong>Five projects</strong>taken from raw data to a working interface</li>
+      </ul>
+    </section>
+
+    <!-- WORK -->
+    <section class="work" id="work">
+      <div class="work__head">
+        <h2 class="h2">Selected work</h2>
+        <p>Five projects, each built and run on one laptop with an RTX 3050.</p>
       </div>
 
-      <div class="cards-grid">
-        <div class="card card-accent reveal">
-          <div class="card-num">01</div>
-          <div class="card-icon accent"><i class="fas fa-brain"></i></div>
-          <h3>LLM Fine-tuning on 4GB VRAM</h3>
-          <p>Fine-tuned LLaMA 3.2 3B using QLoRA + PEFT on RTX 3050. 4-bit quantization, LoRA R=8, gradient accumulation=16. No cloud bills.</p>
-          <span class="card-tag">MedLLM · QLoRA · PEFT</span>
-        </div>
-        <div class="card reveal">
-          <div class="card-num">02</div>
-          <div class="card-icon accent"><i class="fas fa-diagram-project"></i></div>
-          <h3>Multi-Agent RAG</h3>
-          <p>StockBot fetches live financial data, reasons across agents, and returns structured analysis via conversational interface.</p>
-          <span class="card-tag">LangChain · Gemini API</span>
-        </div>
-        <div class="card reveal">
-          <div class="card-num">03</div>
-          <div class="card-icon accent"><i class="fas fa-eye"></i></div>
-          <h3>Real-time CV &lt;100ms</h3>
-          <p>SignTalkAI delivers live sign language translation via CNN + MediaPipe. Threaded pipeline. Zero frame drop.</p>
-          <span class="card-tag">OpenCV · TensorFlow · MJPEG</span>
-        </div>
-        <div class="card reveal">
-          <div class="card-num">04</div>
-          <div class="card-icon accent"><i class="fas fa-ship"></i></div>
-          <h3>End-to-End Ownership</h3>
-          <p>Every project ships complete — data prep, training, deployment, interface. No half-finished repositories.</p>
-          <span class="card-tag">Flask · Gradio · Git</span>
-        </div>
-        <div class="card card-wide card-dark reveal">
-          <div class="card-num light">05</div>
-          <div class="card-icon light"><i class="fas fa-mobile-screen"></i></div>
-          <h3 class="light">Built From Mobile → Now Shipping on RTX 3050</h3>
-          <p class="light">Started this entire journey coding on a phone with no laptop. Now running local LLMs, training CNNs, deploying RAG apps. Resourcefulness is the real skill.</p>
-          <span class="card-tag-light">Acer Nitro V · Ryzen 5 6600H · 16GB RAM · RTX 3050 6GB</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── SKILLS ─── -->
-  <section class="section section-tinted" id="skills">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-index accent">02</span>
-        <h2 class="section-title">
-          Technical<br/><em class="serif-italic">arsenal</em>
-        </h2>
-        <p class="section-desc">From raw Python to deployed LLM applications.</p>
-      </div>
-
-      <div class="skills-layout">
-        <div class="skill-main reveal">
-          <div class="skill-main-head">
-            <div class="sk-icon accent-bg"><i class="fas fa-brain"></i></div>
-            <div>
-              <h3>LLM Engineering</h3>
-              <span class="sk-sub">Core Specialization</span>
-            </div>
-          </div>
-          <div class="sk-bars">
-            <div class="sk-bar-row">
-              <span>Fine-tuning (QLoRA/PEFT)</span>
-              <div class="sk-track"><div class="sk-fill" data-w="88"></div></div>
-              <span class="sk-pct accent">88</span>
-            </div>
-            <div class="sk-bar-row">
-              <span>Prompt Engineering</span>
-              <div class="sk-track"><div class="sk-fill" data-w="92"></div></div>
-              <span class="sk-pct accent">92</span>
-            </div>
-            <div class="sk-bar-row">
-              <span>RAG Pipelines</span>
-              <div class="sk-track"><div class="sk-fill" data-w="85"></div></div>
-              <span class="sk-pct accent">85</span>
-            </div>
-            <div class="sk-bar-row">
-              <span>LangChain</span>
-              <div class="sk-track"><div class="sk-fill" data-w="83"></div></div>
-              <span class="sk-pct accent">83</span>
-            </div>
-            <div class="sk-bar-row">
-              <span>Python</span>
-              <div class="sk-track"><div class="sk-fill" data-w="90"></div></div>
-              <span class="sk-pct accent">90</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="skill-cards">
-          <div class="sk-card reveal">
-            <div class="sk-card-icon accent"><i class="fas fa-eye"></i></div>
-            <h4>Computer Vision</h4>
-            <div class="sk-chips">
-              <span>OpenCV</span><span>MediaPipe</span><span>TensorFlow</span><span>CNN</span>
-            </div>
-            <div class="sk-bar-row sm">
-              <div class="sk-track"><div class="sk-fill" data-w="80"></div></div>
-              <span class="sk-pct accent">80</span>
-            </div>
-          </div>
-          <div class="sk-card reveal">
-            <div class="sk-card-icon accent"><i class="fas fa-chart-line"></i></div>
-            <h4>ML &amp; Data</h4>
-            <div class="sk-chips">
-              <span>Scikit-learn</span><span>Pandas</span><span>NumPy</span><span>EDA</span>
-            </div>
-            <div class="sk-bar-row sm">
-              <div class="sk-track"><div class="sk-fill" data-w="84"></div></div>
-              <span class="sk-pct accent">84</span>
-            </div>
-          </div>
-          <div class="sk-card reveal">
-            <div class="sk-card-icon accent"><i class="fas fa-server"></i></div>
-            <h4>Deployment</h4>
-            <div class="sk-chips">
-              <span>Flask</span><span>Gradio</span><span>Docker</span><span>LM Studio</span>
-            </div>
-            <div class="sk-bar-row sm">
-              <div class="sk-track"><div class="sk-fill" data-w="87"></div></div>
-              <span class="sk-pct accent">87</span>
-            </div>
-          </div>
-          <div class="sk-card reveal">
-            <div class="sk-card-icon accent"><i class="fas fa-database"></i></div>
-            <h4>Vector DBs</h4>
-            <div class="sk-chips">
-              <span>ChromaDB</span><span>FAISS</span><span>Embeddings</span>
-            </div>
-            <div class="sk-bar-row sm">
-              <div class="sk-track"><div class="sk-fill" data-w="82"></div></div>
-              <span class="sk-pct accent">82</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tech-cloud reveal">
-        <span class="tc-label">Full Stack</span>
-        <div class="tc-chips">
-          <span>LLaMA 3.2</span><span>PEFT</span><span>QLoRA</span>
-          <span>BitsAndBytes</span><span>Hugging Face</span><span>Gemini API</span>
-          <span>LangChain</span><span>ChromaDB</span><span>FAISS</span>
-          <span>Flask</span><span>Gradio</span><span>OpenCV</span>
-          <span>MediaPipe</span><span>TensorFlow</span><span>Scikit-learn</span>
-          <span>Pandas</span><span>NumPy</span><span>Git</span>
-          <span>Docker</span><span>LM Studio</span><span>SQL</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── PROJECTS ─── -->
-  <section class="section" id="projects">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-index accent">03</span>
-        <h2 class="section-title">
-          5 projects.<br/><em class="serif-italic">All deployed.</em>
-        </h2>
-        <p class="section-desc">Not toy demos. Real data, working interfaces, documented code.</p>
-      </div>
-
-      <div class="proj-list">
-
-        <div class="proj-item reveal">
-          <div class="proj-meta">
-            <span class="proj-num accent">01</span>
-            <span class="proj-badge accent-bg">Featured</span>
-          </div>
-          <div class="proj-body">
-            <div class="proj-title-row">
-              <h3>StockBot</h3>
-              <span class="proj-type">Multi-Agent RAG · Flask</span>
-            </div>
-            <p>Multi-agent stock research assistant. Fetches live financial data, runs multi-step reasoning across agents, and delivers structured investment insights via a conversational interface.</p>
-            <div class="proj-achieve">
-              <i class="fas fa-arrow-right accent"></i>
-              Automates data fetching, summarization &amp; comparative stock analysis in one query.
-            </div>
-            <div class="proj-foot">
-              <div class="proj-tags">
-                <span>LangChain</span><span>Multi-Agent</span><span>RAG</span><span>Gemini API</span><span>Flask</span>
-              </div>
-              <a href="https://github.com/AryanPatil2903" target="_blank" class="proj-link">
-                <i class="fab fa-github"></i> Code
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-item reveal">
-          <div class="proj-meta">
-            <span class="proj-num accent">02</span>
-            <span class="proj-badge accent-bg">Featured</span>
-          </div>
-          <div class="proj-body">
-            <div class="proj-title-row">
-              <h3>SignTalkAI</h3>
-              <span class="proj-type">Computer Vision · Real-time</span>
-            </div>
-            <p>Real-time sign language translation via CNN + MediaPipe. Threaded frame acquisition, decoupled preprocessing from inference, live MJPEG stream. Sub-100ms on consumer GPU.</p>
-            <div class="proj-achieve">
-              <i class="fas fa-arrow-right accent"></i>
-              Sub-100ms inference on RTX 3050 6GB — zero frame drop in live stream.
-            </div>
-            <div class="proj-foot">
-              <div class="proj-tags">
-                <span>CNN</span><span>MediaPipe</span><span>OpenCV</span><span>TensorFlow</span><span>Flask</span>
-              </div>
-              <a href="https://github.com/AryanPatil2903" target="_blank" class="proj-link">
-                <i class="fab fa-github"></i> Code
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-item reveal">
-          <div class="proj-meta">
-            <span class="proj-num accent">03</span>
-          </div>
-          <div class="proj-body">
-            <div class="proj-title-row">
-              <h3>MedLLM</h3>
-              <span class="proj-type">LLM Fine-tuning · Medical</span>
-            </div>
-            <p>Fine-tuned LLaMA 3.2 3B on medical Q&amp;A using PEFT/QLoRA — 4-bit quant, LoRA R=8 A=16, gradient accumulation=16. Runs entirely on 4GB VRAM. Gradio interface.</p>
-            <div class="proj-achieve">
-              <i class="fas fa-arrow-right accent"></i>
-              3B model matching larger general LLMs on targeted medical domain tasks.
-            </div>
-            <div class="proj-foot">
-              <div class="proj-tags">
-                <span>LLaMA 3.2</span><span>QLoRA</span><span>PEFT</span><span>BitsAndBytes</span><span>Gradio</span>
-              </div>
-              <a href="https://github.com/AryanPatil2903" target="_blank" class="proj-link">
-                <i class="fab fa-github"></i> Code
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-item reveal">
-          <div class="proj-meta">
-            <span class="proj-num accent">04</span>
-          </div>
-          <div class="proj-body">
-            <div class="proj-title-row">
-              <h3>Spam Email Classifier</h3>
-              <span class="proj-type">NLP · Classification</span>
-            </div>
-            <p>End-to-end NLP pipeline using TF-IDF vectorization and ensemble ML models. Optimized for precision — minimizes false positives on legitimate email.</p>
-            <div class="proj-achieve">
-              <i class="fas fa-arrow-right accent"></i>
-              High precision on test set — critical emails never wrongly flagged as spam.
-            </div>
-            <div class="proj-foot">
-              <div class="proj-tags">
-                <span>NLP</span><span>TF-IDF</span><span>Scikit-learn</span><span>Python</span>
-              </div>
-              <a href="https://github.com/AryanPatil2903" target="_blank" class="proj-link">
-                <i class="fab fa-github"></i> Code
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-item reveal">
-          <div class="proj-meta">
-            <span class="proj-num accent">05</span>
-          </div>
-          <div class="proj-body">
-            <div class="proj-title-row">
-              <h3>Student Marks Predictor</h3>
-              <span class="proj-type">Regression · EDA · Flask</span>
-            </div>
-            <p>Regression model predicting student academic performance. Full EDA, feature engineering pipeline, Flask prediction interface. Complete ML pipeline from raw data to deployment.</p>
-            <div class="proj-achieve">
-              <i class="fas fa-arrow-right accent"></i>
-              End-to-end pipeline demonstrating full ML project ownership.
-            </div>
-            <div class="proj-foot">
-              <div class="proj-tags">
-                <span>Regression</span><span>EDA</span><span>Pandas</span><span>Flask</span><span>Scikit-learn</span>
-              </div>
-              <a href="https://github.com/AryanPatil2903" target="_blank" class="proj-link">
-                <i class="fab fa-github"></i> Code
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── EDUCATION ─── -->
-  <section class="section section-tinted" id="education">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-index accent">04</span>
-        <h2 class="section-title">
-          Academic<br/><em class="serif-italic">background</em>
-        </h2>
-      </div>
-
-      <div class="edu-grid">
-        <div class="edu-card edu-main reveal">
-          <div class="edu-year accent">2024 – 2026</div>
-          <h3>Diploma in AI &amp; Machine Learning</h3>
-          <p class="edu-org">Sheth Shri Otarmal Sheshmal Parmar College · MSBTE</p>
-          <div class="edu-score-row">
-            <span class="edu-score accent-bg">77.59%</span>
-            <span class="edu-dist">First Class with Distinction</span>
-          </div>
-          <div class="edu-subjects">
-            <span>Deep Learning</span><span>NLP</span><span>Computer Vision</span>
-            <span>Big Data Analytics</span><span>DIP</span><span>MLOps</span>
-          </div>
-        </div>
-
-        <div class="edu-card reveal">
-          <div class="edu-year accent">2020</div>
-          <h3>HSC — Science</h3>
-          <p class="edu-org">Maharashtra State Board</p>
-          <div class="edu-score-row">
-            <span class="edu-score accent-bg">59.23%</span>
-          </div>
-        </div>
-
-        <div class="edu-card reveal">
-          <div class="edu-year accent">Self-Taught</div>
-          <h3>LLM Engineering &amp; Deployment</h3>
-          <p class="edu-org">Hugging Face · LangChain · Project-based</p>
-          <div class="edu-score-row">
-            <span class="edu-score accent-bg">Applied</span>
-          </div>
-          <div class="edu-subjects">
-            <span>Fine-tuning</span><span>RAG</span><span>Vector DBs</span><span>Local LLM</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── CONTACT ─── -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="contact-split">
-        <div class="contact-left reveal">
-          <span class="section-index accent">05</span>
-          <h2 class="section-title">
-            Let's<br/><em class="serif-italic">work together</em>
-          </h2>
-          <p class="contact-desc">
-            Actively looking for LLM Engineer and AI/ML Engineer roles in Navi Mumbai and Pune. Open to Full Time, hybrid and remote.
-          </p>
-          <div class="contact-links">
-            <a href="mailto:aryanpatil2903@gmail.com" class="clink">
-              <i class="fas fa-envelope accent"></i>
+      <ul class="work__list">
+        <li class="proj" data-preview="Ask about two stocks, get one structured comparison built from live data.">
+          <button class="proj__row" type="button" aria-expanded="false" aria-controls="p-stockbot">
+            <span class="proj__name">StockBot</span>
+            <span class="proj__kind">Multi-agent RAG</span>
+            <span class="proj__icon" aria-hidden="true"></span>
+          </button>
+          <div class="proj__body" id="p-stockbot" inert>
+            <div class="proj__inner"><div class="proj__content">
+              <p class="proj__desc">A stock research assistant. It fetches live financial data, splits the reasoning across several agents and answers in a chat interface with a structured comparison.</p>
               <div>
-                <span class="cl-label">Email</span>
-                <span class="cl-val">aryanpatil2903@gmail.com</span>
+                <p class="proj__result">Fetching, summarising and side-by-side comparison happen in a single question.</p>
+                <ul class="proj__tags"><li>LangChain</li><li>Multi-agent</li><li>RAG</li><li>Gemini API</li><li>Flask</li></ul>
+                <!-- TODO: replace with the repo URL -->
+                <a class="proj__link" href="https://github.com/AryanPatil2903" target="_blank" rel="noopener">View code on GitHub</a>
               </div>
-            </a>
-            <a href="https://github.com/AryanPatil2903" target="_blank" class="clink">
-              <i class="fab fa-github accent"></i>
-              <div>
-                <span class="cl-label">GitHub</span>
-                <span class="cl-val">AryanPatil2903</span>
-              </div>
-            </a>
-            <a href="#" class="clink">
-              <i class="fab fa-linkedin accent"></i>
-              <div>
-                <span class="cl-label">LinkedIn</span>
-                <span class="cl-val">linkedin.com/in/aryanpatil</span>
-              </div>
-            </a>
-            <div class="clink no-hover">
-              <i class="fas fa-map-marker-alt accent"></i>
-              <div>
-                <span class="cl-label">Location</span>
-                <span class="cl-val">Pen, Raigad,Maharashtra</span>
-              </div>
-            </div>
+            </div></div>
           </div>
-        </div>
+        </li>
 
-        <div class="contact-right reveal">
-          <form class="cform" id="cform">
-            <div class="fg">
-              <label>Your Name</label>
-              <input type="text" id="cname" placeholder="Recruiter / HR name" required/>
-            </div>
-            <div class="fg">
-              <label>Company Email</label>
-              <input type="email" id="cemail" placeholder="hr@company.com" required/>
-            </div>
-            <div class="fg">
-              <label>Role / Opportunity</label>
-              <textarea id="cmsg" rows="5" placeholder="Tell me about the role and what you're building..." required></textarea>
-            </div>
-            <button type="submit" class="btn-accent btn-lg btn-full">
-              <i class="fas fa-paper-plane"></i> Send Message
-            </button>
-            <p class="fnote" id="fnote"></p>
-          </form>
-        </div>
+        <li class="proj" data-preview="Live sign-language translation in under 100 ms per frame.">
+          <button class="proj__row" type="button" aria-expanded="false" aria-controls="p-signtalk">
+            <span class="proj__name">SignTalkAI</span>
+            <span class="proj__kind">Real-time computer vision</span>
+            <span class="proj__icon" aria-hidden="true"></span>
+          </button>
+          <div class="proj__body" id="p-signtalk" inert>
+            <div class="proj__inner"><div class="proj__content">
+              <p class="proj__desc">Translates sign language from a live camera feed. A CNN classifies MediaPipe hand landmarks, frame capture runs on its own thread so preprocessing never blocks inference, and results stream over MJPEG.</p>
+              <div>
+                <p class="proj__result">Under 100 ms per frame on an RTX 3050, with no dropped frames in the live stream.</p>
+                <ul class="proj__tags"><li>CNN</li><li>MediaPipe</li><li>OpenCV</li><li>TensorFlow</li><li>Flask</li></ul>
+                <a class="proj__link" href="https://github.com/AryanPatil2903" target="_blank" rel="noopener">View code on GitHub</a>
+              </div>
+            </div></div>
+          </div>
+        </li>
+
+        <li class="proj" data-preview="A 3B medical Q&amp;A model, fine-tuned and served in under 4 GB of VRAM.">
+          <button class="proj__row" type="button" aria-expanded="false" aria-controls="p-medllm">
+            <span class="proj__name">MedLLM</span>
+            <span class="proj__kind">LLM fine-tuning</span>
+            <span class="proj__icon" aria-hidden="true"></span>
+          </button>
+          <div class="proj__body" id="p-medllm" inert>
+            <div class="proj__inner"><div class="proj__content">
+              <p class="proj__desc">LLaMA 3.2 3B fine-tuned on medical question answering with PEFT and QLoRA: 4-bit quantisation, LoRA rank 8 and alpha 16, gradient accumulation of 16. Served through a Gradio interface.</p>
+              <div>
+                <p class="proj__result">Trained and run in under 4 GB of VRAM, on a laptop GPU, with no cloud spend.</p>
+                <ul class="proj__tags"><li>LLaMA 3.2</li><li>QLoRA</li><li>PEFT</li><li>BitsAndBytes</li><li>Gradio</li></ul>
+                <a class="proj__link" href="https://github.com/AryanPatil2903" target="_blank" rel="noopener">View code on GitHub</a>
+              </div>
+            </div></div>
+          </div>
+        </li>
+
+        <li class="proj" data-preview="An NLP pipeline tuned so real email never lands in spam.">
+          <button class="proj__row" type="button" aria-expanded="false" aria-controls="p-spam">
+            <span class="proj__name">Spam Classifier</span>
+            <span class="proj__kind">NLP classification</span>
+            <span class="proj__icon" aria-hidden="true"></span>
+          </button>
+          <div class="proj__body" id="p-spam" inert>
+            <div class="proj__inner"><div class="proj__content">
+              <p class="proj__desc">An end-to-end NLP pipeline: TF-IDF features feeding an ensemble of classic ML models, tuned for precision rather than raw accuracy.</p>
+              <div>
+                <p class="proj__result">Optimised for precision, so legitimate email isn't flagged as spam.</p>
+                <ul class="proj__tags"><li>NLP</li><li>TF-IDF</li><li>Scikit-learn</li><li>Python</li></ul>
+                <a class="proj__link" href="https://github.com/AryanPatil2903" target="_blank" rel="noopener">View code on GitHub</a>
+              </div>
+            </div></div>
+          </div>
+        </li>
+
+        <li class="proj" data-preview="Raw student data to a working prediction form.">
+          <button class="proj__row" type="button" aria-expanded="false" aria-controls="p-marks">
+            <span class="proj__name">Marks Predictor</span>
+            <span class="proj__kind">Regression</span>
+            <span class="proj__icon" aria-hidden="true"></span>
+          </button>
+          <div class="proj__body" id="p-marks" inert>
+            <div class="proj__inner"><div class="proj__content">
+              <p class="proj__desc">A regression model that predicts academic performance, with full exploratory analysis, feature engineering and a Flask form for predictions.</p>
+              <div>
+                <p class="proj__result">The whole pipeline, from raw data to a deployed form, owned end to end.</p>
+                <ul class="proj__tags"><li>Regression</li><li>EDA</li><li>Pandas</li><li>Scikit-learn</li><li>Flask</li></ul>
+                <a class="proj__link" href="https://github.com/AryanPatil2903" target="_blank" rel="noopener">View code on GitHub</a>
+              </div>
+            </div></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- STACK -->
+    <section class="stack" id="stack">
+      <h2 class="h2">What I work with</h2>
+      <div class="stack__grid">
+        <div class="stack__group"><h3>Language models</h3><ul><li>LLaMA 3.2</li><li>Hugging Face</li><li>PEFT and QLoRA</li><li>BitsAndBytes</li><li>Gemini API</li><li>LM Studio</li></ul></div>
+        <div class="stack__group"><h3>Retrieval</h3><ul><li>LangChain</li><li>ChromaDB</li><li>FAISS</li><li>Embeddings</li><li>Multi-agent flows</li></ul></div>
+        <div class="stack__group"><h3>Vision</h3><ul><li>OpenCV</li><li>MediaPipe</li><li>TensorFlow</li><li>CNNs</li></ul></div>
+        <div class="stack__group"><h3>ML and data</h3><ul><li>Python</li><li>Scikit-learn</li><li>Pandas</li><li>NumPy</li><li>SQL</li></ul></div>
+        <div class="stack__group"><h3>Shipping</h3><ul><li>Flask</li><li>Gradio</li><li>Docker</li><li>Git</li></ul></div>
       </div>
-    </div>
-  </section>
+      <p class="stack__note">All of it runs on an Acer Nitro V: Ryzen 5 6600H, 16 GB RAM, RTX 3050 with 6 GB.</p>
+    </section>
 
-  <!-- ─── FOOTER ─── -->
+    <!-- EDUCATION -->
+    <section class="edu" id="education">
+      <h2 class="h2">Education</h2>
+      <ol class="edu__list">
+        <li class="edu__item">
+          <span class="edu__years">Ongoing</span>
+          <div>
+            <h3>LLM engineering, self-directed</h3>
+            <p class="edu__org">Hugging Face, LangChain and project work</p>
+            <p>Fine-tuning, retrieval, vector databases and running models locally.</p>
+          </div>
+        </li>
+        <li class="edu__item">
+          <span class="edu__years">2024–2026</span>
+          <div>
+            <h3>Diploma in AI and Machine Learning</h3>
+            <p class="edu__org">Sheth Shri Otarmal Sheshmal Parmar College, MSBTE</p>
+            <p><span class="edu__score">77.59%</span>, first class with distinction. Deep learning, NLP, computer vision, big data analytics, digital image processing and MLOps.</p>
+          </div>
+        </li>
+        <li class="edu__item">
+          <span class="edu__years">2020</span>
+          <div>
+            <h3>HSC, Science</h3>
+            <p class="edu__org">Maharashtra State Board</p>
+            <p><span class="edu__score">59.23%</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <h2 class="sr-only">Contact</h2>
+      <p class="contact__lead">Hiring for an LLM or AI/ML engineer role? I'm open to full-time work in Navi Mumbai or Pune, hybrid or remote.</p>
+      <a class="contact__mail" href="mailto:aryanpatil2903@gmail.com">aryanpatil2903<wbr />@gmail.com</a>
+      <div class="contact__row">
+        <button class="btn btn--solid" id="copyEmail" type="button" data-magnetic>Copy email</button>
+        <a class="btn" href="https://github.com/AryanPatil2903" target="_blank" rel="noopener" data-magnetic>GitHub</a>
+        <!-- TODO: put your real LinkedIn URL here -->
+        <a class="btn" href="https://www.linkedin.com/in/aryanpatil" target="_blank" rel="noopener" data-magnetic>LinkedIn</a>
+        <a class="btn" href="AryanPatil_Resume.pdf" download data-magnetic>Download résumé</a>
+      </div>
+    </section>
+  </main>
+
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <div class="nav-logo">
-          <span class="logo-ap">Aryan</span><span class="logo-dot accent">.</span>
-        </div>
-        <p>LLM &amp; AI/ML Engineer · Pen, Raigad, Maharashtra. · 2026</p>
-      </div>
-      <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
+    <span>© <span id="year">2026</span> Aryan Patil</span>
+    <span>Local time in Pen: <time id="clock">--:--</time></span>
+    <a href="#top">Back to top</a>
   </footer>
 
-  <script src="js/script.js"></script>
+  <div class="preview" id="preview" aria-hidden="true"><p id="previewText"></p></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
