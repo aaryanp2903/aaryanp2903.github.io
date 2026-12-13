@@ -1,0 +1,96 @@
+/* ZANSHIN theme, shared by every page: colours, type, header, menu, page cut, cursor */
+:root{
+  --sumi:oklch(.15 .014 265);
+  --panel:oklch(.195 .018 265);
+  --paper:oklch(.95 .012 85);
+  --mist:oklch(.78 .014 85);
+  --rule:oklch(.95 .012 85 / .2);
+  --ginkgo:oklch(.83 .14 86);
+  --wisteria:oklch(.76 .12 305);
+  --accent:var(--ginkgo);
+  --accent-soft:oklch(.83 .14 86 / .5);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --display:'Shippori Mincho','Hiragino Mincho ProN',serif;
+  --body:'Zen Kaku Gothic New',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --brush:'Yuji Boku','Shippori Mincho','Hiragino Mincho ProN',serif;
+  --pad:max(16px,5vw,env(safe-area-inset-left));
+  color-scheme:dark;
+}
+/* pages take the colour of their film camera: A ginkgo, B wisteria */
+:root[data-cam="B"]{--accent:var(--wisteria);--accent-soft:oklch(.76 .12 305 / .5)}
+:root[data-theme="day"]{
+  --sumi:oklch(.95 .012 85);
+  --panel:oklch(.915 .018 85);
+  --paper:oklch(.2 .02 265);
+  --mist:oklch(.42 .02 265);
+  --rule:oklch(.2 .02 265 / .2);
+  --ginkgo:oklch(.5 .105 72);
+  --wisteria:oklch(.46 .14 305);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--sumi)}
+body{color:var(--paper);font:400 1rem/1.7 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:130;background:var(--accent);color:var(--sumi);padding:10px 14px}
+
+/* header */
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:10px var(--pad);position:sticky;top:0;z-index:10;
+  background:color-mix(in oklch,var(--sumi) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:500 .82rem var(--mono);letter-spacing:.1em;white-space:nowrap}
+.brand .seal{font:400 26px/1 var(--brush);color:var(--ginkgo)}
+nav{display:flex;flex-wrap:wrap}
+nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:none;font:500 .73rem var(--mono);letter-spacing:.05em;color:var(--mist);transition:color .3s}
+nav a::after{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:1px;background:var(--accent);box-shadow:0 0 8px var(--accent-soft);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+nav a:hover,nav a[aria-current="page"]{color:var(--paper)}
+nav a:hover::after,nav a[aria-current="page"]::after{transform:scaleX(1)}
+.head-tools{display:flex;gap:6px}
+.tool{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--paper);font:500 .7rem var(--mono);letter-spacing:.05em;white-space:nowrap;cursor:pointer;transition:border-color .3s,background .3s,color .3s}
+.tool:hover{border-color:var(--accent)}
+.tool[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--sumi)}
+
+/* quick menu */
+dialog{max-height:78vh;overflow:auto;margin:11vh auto auto;width:min(520px,92vw);padding:16px;background:var(--panel);color:var(--paper);border:1px solid var(--rule);border-top:1px solid var(--accent);border-radius:14px}
+dialog::backdrop{background:oklch(.08 .01 265 / .72)}
+dialog input{width:100%;min-height:48px;padding:0 14px;font:400 1rem var(--body);background:var(--sumi);color:var(--paper);border:1px solid var(--rule);border-radius:8px;margin-bottom:8px}
+dialog li{list-style:none}
+dialog li button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:0 12px;text-align:left;background:transparent;color:var(--paper);border:0;border-bottom:1px solid var(--rule);font:500 .82rem var(--mono);letter-spacing:.05em;cursor:pointer}
+dialog li button span{font:400 1.3rem/1 var(--brush);color:var(--accent)}
+dialog li button:hover,dialog li button:focus-visible{background:var(--accent);color:var(--sumi)}
+dialog li button:hover span,dialog li button:focus-visible span{color:var(--sumi)}
+
+/* page cut: two ink shutters meet on a glowing blade line */
+.wipe{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.wipe i{position:absolute;left:0;right:0;height:50.2%;background:oklch(.12 .014 265);transition:transform .45s cubic-bezier(.77,0,.175,1)}
+.wipe i:first-child{top:0;transform:translateY(-103%);border-bottom:1px solid var(--ginkgo);box-shadow:0 2px 24px oklch(.83 .14 86 / .55)}
+.wipe i:last-child{bottom:0;transform:translateY(103%);border-top:1px solid var(--ginkgo);box-shadow:0 -2px 24px oklch(.83 .14 86 / .55)}
+.wipe.cover i{transform:none}
+.enter .wipe:not(.cover) i:first-child{animation:cut-up .8s cubic-bezier(.77,0,.175,1) .08s backwards}
+.enter .wipe:not(.cover) i:last-child{animation:cut-down .8s cubic-bezier(.77,0,.175,1) .08s backwards}
+@keyframes cut-up{from{transform:none}}
+@keyframes cut-down{from{transform:none}}
+
+/* cursor */
+.cur,.ring{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:120;display:none}
+.cur{width:7px;height:7px;margin:-3.5px;background:var(--accent);box-shadow:0 0 10px var(--accent-soft)}
+.ring{width:34px;height:34px;margin:-17px;border:1px solid var(--rule);transition:width .4s,height .4s,margin .4s,border-color .4s}
+.ring.big{width:62px;height:62px;margin:-31px;border-color:var(--accent)}
+.hascur,.hascur *{cursor:none!important}.hascur .cur,.hascur .ring{display:block}
+.hascur dialog,.hascur dialog *{cursor:auto!important}
+
+#fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+
+@media (max-width:760px){
+  header{position:static}
+  nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  nav a{flex:none}
+}
+@media (max-width:520px){
+  .head-tools{order:2;width:100%}
+  .head-tools .tool{flex:1;min-width:0;padding:0 2px;font-size:.66rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{header,.wipe,.cur,.ring,#fireworks,dialog{display:none!important}}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-cam="B">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab | Aaryan Patil</title>
+<meta name="description" content="Lab of Aaryan Patil, AI and ML developer.">
+<link rel="canonical" href="https://aaryanp2903.github.io/lab.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lab | Aaryan Patil">
+<meta property="og:description" content="Lab of Aaryan Patil, AI and ML developer.">
+<meta property="og:url" content="https://aaryanp2903.github.io/lab.html">
+<meta property="og:image" content="https://aaryanp2903.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&text=%E4%BD%9C%E5%93%81%E5%8E%9F%E7%82%B9%E4%BF%AE%E8%A1%8C%E5%8C%BB%E5%AD%A6%E6%89%8B%E8%A9%B1%E7%9B%B8%E5%A0%B4%E9%81%B8%E5%88%A5%E4%BA%88%E6%B8%AC%E9%81%93%E5%85%B7%E4%BB%95%E5%AE%98%E5%88%80%E7%B5%82%E6%A6%82%E8%A6%81%E7%B5%8C%E6%AD%B4%E5%85%8D%E7%8A%B6%E9%9A%8F%E7%AD%86%E7%8F%BE%E5%9C%A8%E5%95%8F%E7%AD%94%E5%AE%9F%E9%A8%93%E8%BE%9E%E5%85%B8%E8%BF%B7%E5%AD%90&display=block" rel="stylesheet">
+<meta name="theme-color" content="#0a0a12">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js','enter');try{if(localStorage.getItem('theme')==='day')document.documentElement.dataset.theme='day'}catch(_){}</script>
+</head>
+<body data-root="">
+<div class="bar" id="bar" aria-hidden="true"></div>
+<dialog id="pal" aria-label="Quick menu"><input id="palq" type="text" placeholder="Type to filter, Enter to go" autocomplete="off" aria-label="Filter actions"><ul id="pall"></ul></dialog>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"></div><div class="ring" id="ring" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="index.html"><span class="seal" aria-hidden="true">作品</span>Aaryan Patil</a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="overview.html">Overview</a><a href="work.html">Work</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="resume.html">Resume</a><a href="lab.html" aria-current="page">Lab</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a></nav>
+  <div class="head-tools" data-tools><button type="button" class="tool" id="themeb">Day mode</button><button type="button" class="tool" id="palb">Menu</button></div>
+</header>
+<main id="main" tabindex="-1">
+<section class="view" id="v-lab" data-title="Lab">
+<div class="wrap">
+<p class="shot"><b>Scene</b> · Lab</p><span class="page-kanji" aria-hidden="true">実験</span><h1 class="page">Lab</h1>
+<p class="lede">Try the ideas behind my projects. These are small demos with example numbers, not my trained models.</p>
+<div class="demo" style="margin-top:40px"><h2>Will the model fit?</h2><p>The memory idea behind MedLLM.</p><div class="ctl">
+<label for="vram-p">Weights, in billions<input id="vram-p" type="number" min="0.1" max="500" step="0.5" value="3"></label>
+<label for="vram-b">Bits per weight<select id="vram-b"><option>32</option><option>16</option><option>8</option><option selected>4</option></select></label>
+<label for="vram-c">Card memory, GB<input id="vram-c" type="number" min="1" max="200" value="6"></label></div><p class="out" id="vram-out" aria-live="polite"></p></div>
+<div class="demo"><h2>Fit a line</h2><p>The method behind Marks Predictor. Tap the chart to add a student.</p>
+<canvas id="reg" width="600" height="360" role="img" aria-label="Scatter plot of hours studied against marks with a fitted line"></canvas><p class="out" id="reg-out" aria-live="polite"></p>
+<div class="actions"><button type="button" class="btn" id="reg-add">Add random point</button><button type="button" class="btn" id="reg-clear">Clear points</button></div></div>
+<div class="demo"><h2>Which words stand out?</h2><p>TF-IDF, the features behind the spam filter, scored against four short example messages.</p>
+<div class="ctl"><label for="tf-in">Message<input id="tf-in" value="claim your free prize before friday"></label></div><ul id="tf-out"></ul></div>
+<div class="demo"><h2>Precision against recall</h2><p>Move the threshold and watch what happens to real email.</p>
+<div class="ctl"><label for="pr-t">Spam threshold<input id="pr-t" type="range" min="0.05" max="0.95" step="0.05" value="0.5"></label></div><p class="out" id="pr-out" aria-live="polite"></p></div>
+<div class="demo"><h2>Ask the terminal</h2><p>Type help to see the commands.</p><div id="term-log" aria-live="polite"></div>
+<form id="term"><label for="term-in">Command<input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false"></label></form></div>
+</div>
+</section>
+</main>
+<a class="next" href="blog.html"><span><span class="mono">Next scene</span><b>Blog</b></span><i aria-hidden="true">随筆</i></a>
+<footer class="mono"><span>Aaryan Patil, Pen, Maharashtra</span><span><a href="https://github.com/aaryanp2903" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/aryanpatil2903" target="_blank" rel="noopener">LinkedIn</a> · <a href="certificates.html">Certificates</a> · <a href="now.html">Now</a> · <a href="faq.html">FAQ</a> · <a href="glossary.html">Glossary</a> · <a href="contact.html">Contact</a></span><button type="button" class="tool" id="top">Back to top</button></footer>
+<script src="js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/fireworks.js"></script>
+</body>
+</html>
